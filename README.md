@@ -49,6 +49,7 @@ Puis accédez à `http://localhost:5000` sur votre navigateur.
 ### Backend (FastAPI)
 ```bash
 pip install -r requirements.txt
+python seed_dev_db.py   # facultatif : efface la base locale et la remplit d'artisans fictifs
 uvicorn app.main:app --reload
 ```
 
