@@ -35,6 +35,7 @@ const SearchUI = {
     // 2. Construire les filtres et statistiques
     this.buildCategoryFilters();
     this.updateStats();
+    this.sortArtisans(document.getElementById('sort-select')?.value || 'rating');
     this.render();
     if (document.getElementById('artisan-results')) {
       this.getUserLocation();
@@ -135,7 +136,7 @@ const SearchUI = {
         this.filteredArtisans.sort((a, b) => a.name.localeCompare(b.name));
         break;
       case 'recent':
-        this.filteredArtisans.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        this.filteredArtisans.sort((a, b) => b.id - a.id);
         break;
       case 'distance':
         if (this.userLocation) {
@@ -246,21 +247,21 @@ const SearchUI = {
       html += `
         <div class="card artisan-card" style="animation: fadeSlideUp 0.4s ease ${index * 0.08}s both;">
           ${cover 
-            ? `<img src="${cover}" class="card-img" alt="${artisan.name}" loading="lazy">`
+            ? `<img src="${window.App.escapeHtml(cover)}" class="card-img" alt="${window.App.escapeHtml(artisan.name)}" loading="lazy">`
             : `<div class="card-img-placeholder"><i class="fas fa-tools"></i></div>`
           }
           <div class="artisan-card-header">
-            <h3 class="artisan-name">${artisan.name}</h3>
+            <h3 class="artisan-name">${window.App.escapeHtml(artisan.name)}</h3>
             <div class="artisan-rating">
               <i class="fas fa-star"></i>
               <span>${(artisan.rating || 0).toFixed(1)}</span>
             </div>
           </div>
           <div class="artisan-meta">
-            <span><i class="fas fa-tag"></i> ${artisan.category}</span>
+            <span><i class="fas fa-tag"></i> ${window.App.escapeHtml(artisan.category)}</span>
             ${distanceHtml}
           </div>
-          <p class="artisan-desc text-muted">${(artisan.description || '').substring(0, 100)}${(artisan.description || '').length > 100 ? '...' : ''}</p>
+          <p class="artisan-desc text-muted">${window.App.escapeHtml((artisan.description || '').substring(0, 100))}${(artisan.description || '').length > 100 ? '...' : ''}</p>
           <a href="artisan-profile.html?id=${artisan.id}" class="btn btn-primary" style="width: 100%; margin-top: auto;">
             <i class="fas fa-eye"></i> Voir le profil
           </a>

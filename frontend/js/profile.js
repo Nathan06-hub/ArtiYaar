@@ -23,6 +23,7 @@ const ProfileUI = {
         id: res.id,
         name: res.name,
         category: res.category,
+        address: res.address,
         description: res.description,
         rating: res.average_rating || 0,
         reviewCount: res.reviews_count || 0,
@@ -32,7 +33,6 @@ const ProfileUI = {
         phone: res.phone,
         hours: res.hours,
         active: res.published,
-        createdAt: res.created_at,
         ownerId: res.owner_id
       };
 
@@ -52,7 +52,7 @@ const ProfileUI = {
     container.innerHTML = `
       <div class="text-center" style="padding: 4rem; grid-column: 1 / -1;">
         <i class="fas fa-exclamation-circle text-primary" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-        <h2>${message}</h2>
+        <h2>${window.App.escapeHtml(message)}</h2>
         <a href="index.html" class="btn btn-primary mt-3">Retour à l'accueil</a>
       </div>
     `;
@@ -68,12 +68,12 @@ const ProfileUI = {
       galleryHtml = `
         <div class="profile-gallery">
           <div class="gallery-main">
-            <img src="${window.App.getImageUrl(a.photos[0])}" alt="${a.name}" id="gallery-main-img">
+            <img src="${window.App.escapeHtml(window.App.getImageUrl(a.photos[0]))}" alt="${window.App.escapeHtml(a.name)}" id="gallery-main-img">
           </div>
           ${a.photos.length > 1 ? `
             <div class="gallery-thumbs">
               ${a.photos.map((photo, i) => `
-                <img src="${window.App.getImageUrl(photo)}" alt="Photo ${i + 1}" 
+                <img src="${window.App.escapeHtml(window.App.getImageUrl(photo))}" alt="Photo ${i + 1}" 
                      class="gallery-thumb ${i === 0 ? 'active' : ''}"
                      onclick="ProfileUI.switchPhoto(${i})">
               `).join('')}
@@ -99,8 +99,8 @@ const ProfileUI = {
       ${galleryHtml}
       <div class="profile-info">
         <div class="profile-info-card card glass-panel">
-          <span class="badge badge-primary mb-2">${a.category}</span>
-          <h1 class="profile-name">${a.name}</h1>
+          <span class="badge badge-primary mb-2">${window.App.escapeHtml(a.category)}</span>
+          <h1 class="profile-name">${window.App.escapeHtml(a.name)}</h1>
           
           <div class="profile-rating mb-3">
             <div class="stars">${starsHtml}</div>
@@ -110,21 +110,17 @@ const ProfileUI = {
           ${a.description ? `
             <div class="profile-description mb-3">
               <h3><i class="fas fa-info-circle text-primary"></i> À propos</h3>
-              <p class="text-muted">${a.description}</p>
+              <p class="text-muted">${window.App.escapeHtml(a.description)}</p>
             </div>
           ` : ''}
           
           <div class="profile-details">
-            ${a.lat && a.lng ? `
+            ${a.address ? `
               <div class="profile-detail-item">
                 <i class="fas fa-map-marker-alt text-primary"></i>
-                <span class="text-muted">GPS: ${a.lat.toFixed(4)}, ${a.lng.toFixed(4)}</span>
+                <span class="text-muted">${window.App.escapeHtml(a.address)}</span>
               </div>
             ` : ''}
-            <div class="profile-detail-item">
-              <i class="fas fa-calendar text-primary"></i>
-              <span class="text-muted">Membre depuis ${new Date(a.createdAt).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</span>
-            </div>
             <div class="profile-detail-item">
               <i class="fas fa-circle ${a.active ? 'text-success' : 'text-muted'}"></i>
               <span class="${a.active ? '' : 'text-muted'}">${a.active ? 'Actuellement actif' : 'Inactif'}</span>
@@ -139,7 +135,7 @@ const ProfileUI = {
 
           ${a.phone ? `
             <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-              <a href="tel:${a.phone}" class="btn btn-primary" style="flex: 1; text-align: center; background-color: var(--warning); border-color: var(--warning);">
+              <a href="tel:${window.App.escapeHtml(a.phone)}" class="btn btn-primary" style="flex: 1; text-align: center; background-color: var(--warning); border-color: var(--warning);">
                 <i class="fas fa-phone"></i> Appeler
               </a>
               <a href="https://wa.me/${a.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Bonjour, j\'ai vu votre profil sur Artiyaar.')}" target="_blank" class="btn btn-success" style="flex: 1; text-align: center; background-color: #25D366; border-color: #25D366; color: white;">
@@ -297,15 +293,15 @@ const ProfileUI = {
           <div class="review-card card" style="margin-bottom: 1rem;">
             <div class="review-header">
               <div class="review-author">
-                <div class="review-avatar">${review.author_name.charAt(0).toUpperCase()}</div>
+                <div class="review-avatar">${window.App.escapeHtml(review.author_name.charAt(0).toUpperCase())}</div>
                 <div>
-                  <strong>${review.author_name}</strong>
+                  <strong>${window.App.escapeHtml(review.author_name)}</strong>
                   <div class="review-date text-muted">${date}</div>
                 </div>
               </div>
               <div class="review-stars">${starsHtml}</div>
             </div>
-            <p class="review-text">${review.comment}</p>
+            <p class="review-text">${window.App.escapeHtml(review.comment)}</p>
           </div>
         `;
       });

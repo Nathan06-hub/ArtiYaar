@@ -102,14 +102,14 @@ const DashboardUI = {
           
         html += `
           <div class="card artisan-card">
-            <img src="${imgSrc}" class="card-img" alt="${name}">
+            <img src="${window.App.escapeHtml(imgSrc)}" class="card-img" alt="${window.App.escapeHtml(name)}">
             <div class="artisan-card-header">
-              <h3 class="artisan-name">${name}</h3>
+              <h3 class="artisan-name">${window.App.escapeHtml(name)}</h3>
               <span class="badge ${active ? 'badge-success' : 'badge-primary'}">
                 ${active ? 'Actif' : 'Inactif'}
               </span>
             </div>
-            <p class="text-muted mb-2">${category}</p>
+            <p class="text-muted mb-2">${window.App.escapeHtml(category)}</p>
             
             <div class="artisan-meta">
               <span><i class="fas fa-star"></i> ${rating} (${reviewCount} avis)</span>

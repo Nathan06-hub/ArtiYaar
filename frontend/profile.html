@@ -177,11 +177,11 @@
                 <div style="color: var(--warning); margin-bottom: 0.5rem; font-size: 0.85rem;">
                   ${starsHtml}
                 </div>
-                <p class="text-muted" style="font-style: italic; margin: 0;">"${r.comment}"</p>
+                <p class="text-muted" style="font-style: italic; margin: 0;">"${window.App.escapeHtml(r.comment)}"</p>
               </div>
               <div style="margin-top: 1rem; text-align: right; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.6rem;">
                 <a href="artisan-profile.html?id=${r.businessId}" class="text-primary" style="font-size: 0.8rem; font-weight: 500;">
-                  Sur la vitrine : ${r.businessName} <i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i>
+                  Sur la vitrine : ${window.App.escapeHtml(r.businessName)} <i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i>
                 </a>
               </div>
             </div>
@@ -190,7 +190,7 @@
         reviewsList.innerHTML = html;
         
       } catch (e) {
-        reviewsList.innerHTML = `<div class="card glass-panel text-center text-danger" style="padding: 2.5rem;">Erreur de chargement : ${e.message}</div>`;
+        reviewsList.innerHTML = `<div class="card glass-panel text-center text-danger" style="padding: 2.5rem;">Erreur de chargement : ${window.App.escapeHtml(e.message)}</div>`;
       }
     });
   </script>

@@ -68,11 +68,11 @@ const ReviewsUI = {
             <div>
               <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
                 <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; color: var(--primary-color); font-weight: bold; font-size: 1.2rem;">
-                  ${initial}
+                  ${window.App.escapeHtml(initial)}
                 </div>
                 <div style="flex: 1;">
                   <h3 style="margin: 0; font-size: 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-                    <span>${r.author_name}</span>
+                    <span>${window.App.escapeHtml(r.author_name)}</span>
                     <small style="font-size: 0.8rem; font-weight: normal;" class="text-muted">${dateStr}</small>
                   </h3>
                   <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.2rem;">
@@ -85,12 +85,12 @@ const ReviewsUI = {
                   </div>
                 </div>
               </div>
-              <p class="text-muted" style="font-style: italic;">"${r.comment}"</p>
+              <p class="text-muted" style="font-style: italic;">"${window.App.escapeHtml(r.comment)}"</p>
             </div>
             
             <div style="margin-top: 1.5rem; text-align: right; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.8rem;">
               <a href="artisan-profile.html?id=${r.businessId}" class="text-primary" style="font-size: 0.85rem; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
-                Chez : ${r.businessName} <i class="fas fa-arrow-right" style="font-size: 0.75rem;"></i>
+                Chez : ${window.App.escapeHtml(r.businessName)} <i class="fas fa-arrow-right" style="font-size: 0.75rem;"></i>
               </a>
             </div>
           </div>
@@ -102,7 +102,7 @@ const ReviewsUI = {
       container.innerHTML = `
         <div class="text-center text-danger" style="grid-column: 1 / -1; padding: 3rem;">
           <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-          <p>Erreur lors du chargement des avis : ${e.message}</p>
+          <p>Erreur lors du chargement des avis : ${window.App.escapeHtml(e.message)}</p>
         </div>
       `;
     }

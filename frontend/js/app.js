@@ -5,7 +5,10 @@
 const App = {
   config: {
     appName: 'Artiyaar',
-    apiUrl: 'https://artiyaar.onrender.com',
+    // En local, le site utilise l'API lancée sur la même machine
+    apiUrl: ['localhost', '127.0.0.1'].includes(window.location.hostname)
+      ? 'http://localhost:8000'
+      : 'https://artiyaar.onrender.com',
     categories: [
       "Boulangerie", "Boucherie", "Couture", "Coiffure", "Mécanique",
       "Menuiserie", "Soudure", "Plomberie", "Électricité", "Maçonnerie",
@@ -206,7 +209,7 @@ const App = {
     toast.className = `toast toast-${type}`;
     toast.innerHTML = `
       <i class="${icons[type] || icons.success} toast-icon"></i>
-      <span class="toast-message">${message}</span>
+      <span class="toast-message">${this.escapeHtml(message)}</span>
       <button class="toast-close" onclick="this.parentElement.classList.add('toast-exit'); setTimeout(() => this.parentElement.remove(), 300);">
         <i class="fas fa-times"></i>
       </button>
@@ -255,6 +258,15 @@ const App = {
     for(let i=0; i<emptyStars; i++) html += '<i class="far fa-star"></i>';
     
     return html;
+  },
+
+  /**
+   * Escape user-provided text before inserting it into HTML
+   */
+  escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
   },
 
   /**
